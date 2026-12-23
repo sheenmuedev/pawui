@@ -5,7 +5,7 @@ local UserInputService = game:GetService("UserInputService")
 local HttpService = game:GetService("HttpService")
 local Stats = game:GetService("Stats")
 
-local LOGO_ASSET = "rbxassetid://93412362723378"
+local LOGO_ASSET = "rbxthumb://type=Asset&id=93412362723378&w=150&h=150"
 
 local player = Players.LocalPlayer
 
