@@ -261,6 +261,8 @@ function Library.new(a, b)
 			Size = UDim2.new(0, 16, 0, 16),
 			ScaleType = Enum.ScaleType.Fit,
 			Image = self.logo,
+			ImageColor3 = WHITE,
+			ImageTransparency = 0,
 			ZIndex = 5,
 		})
 	end
@@ -362,6 +364,8 @@ function Library:watermark(props)
 			Size = UDim2.new(0, 18, 0, 18),
 			ScaleType = Enum.ScaleType.Fit,
 			Image = self.logo,
+			ImageColor3 = WHITE,
+			ImageTransparency = 0,
 			ZIndex = 53,
 		})
 	end
