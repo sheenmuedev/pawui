@@ -4,6 +4,7 @@ local TweenService = game:GetService("TweenService")
 local UserInputService = game:GetService("UserInputService")
 local HttpService = game:GetService("HttpService")
 local Stats = game:GetService("Stats")
+local ContentProvider = game:GetService("ContentProvider")
 
 local LOGO_ASSET = "rbxthumb://type=Asset&id=93412362723378&w=150&h=150"
 
@@ -85,6 +86,39 @@ end
 
 local function isMove(input)
 	return input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch
+end
+
+local function loadLogo(image, source)
+	task.spawn(function()
+		local function try(url)
+			image.Image = url
+			pcall(function() ContentProvider:PreloadAsync({ image }) end)
+			local started = os.clock()
+			while not image.IsLoaded and os.clock() - started < 3 do
+				task.wait(0.1)
+			end
+			return image.IsLoaded
+		end
+
+		if try(source) then return end
+
+		local id = string.match(source, "[?&]id=(%d+)") or string.match(source, "(%d+)$")
+		if id then
+			if try("rbxassetid://" .. id) then return end
+
+			-- A Decal ID is not an image ID: read the real texture out of the decal.
+			-- GetObjects is not available to normal game scripts, so it is wrapped in pcall.
+			local ok, texture = pcall(function()
+				return game:GetObjects("rbxassetid://" .. id)[1].Texture
+			end)
+			if ok and try(texture) then return end
+
+			if try("rbxthumb://type=Asset&id=" .. id .. "&w=420&h=420") then return end
+		end
+
+		image.Image = source
+		warn("[Paw.hub] logo did not load: " .. source .. " (check the asset is an approved image)")
+	end)
 end
 
 function Library:connect(signal, fn)
@@ -188,17 +222,17 @@ function Library.new(a, b)
 	local back = bordered(black, DARK, LINE)
 	local titlebar = frame(back, { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 0, 20) })
 	if self.logo then
-		new("ImageLabel", {
+		local image = new("ImageLabel", {
 			Parent = titlebar,
 			BackgroundTransparency = 1,
 			Position = UDim2.new(0, 4, 0, 2),
 			Size = UDim2.new(0, 16, 0, 16),
 			ScaleType = Enum.ScaleType.Fit,
-			Image = self.logo,
 			ImageColor3 = WHITE,
 			ImageTransparency = 0,
 			ZIndex = 5,
 		})
+		loadLogo(image, self.logo)
 	end
 	self:label(titlebar, self.name, { Position = UDim2.new(0, self.logo and 24 or 6, 0, 0) })
 
@@ -291,17 +325,17 @@ function Library:watermark(props)
 	local black = bordered(outline, BLACK, EDGE, { Position = UDim2.new(0, 2, 0, 2), Size = UDim2.new(1, -4, 1, -4), ZIndex = 51 })
 	local inner = bordered(black, DARK, LINE, { ZIndex = 52 })
 	if self.logo then
-		new("ImageLabel", {
+		local image = new("ImageLabel", {
 			Parent = inner,
 			BackgroundTransparency = 1,
 			Position = UDim2.new(0, 5, 0, 3),
 			Size = UDim2.new(0, 18, 0, 18),
 			ScaleType = Enum.ScaleType.Fit,
-			Image = self.logo,
 			ImageColor3 = WHITE,
 			ImageTransparency = 0,
 			ZIndex = 53,
 		})
+		loadLogo(image, self.logo)
 	end
 	local label = self:label(inner, mark.text, { Position = UDim2.new(0, self.logo and 27 or 8, 0, 0), ZIndex = 53 })
 
