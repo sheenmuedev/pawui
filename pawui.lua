@@ -320,7 +320,7 @@ function Library:watermark(props)
 
 	local outline = bordered(self.screen, self.accent, EDGE, {
 		AnchorPoint = SIDES.topright[1], Position = SIDES.topright[2],
-		Size = UDim2.new(0, 200, 0, 26), ZIndex = 50,
+		Size = UDim2.new(0, 200, 0, 28), ZIndex = 50,
 	})
 	self:paint(function(c) outline.BackgroundColor3 = c end)
 	local black = bordered(outline, BLACK, EDGE, { Position = UDim2.new(0, 2, 0, 2), Size = UDim2.new(1, -4, 1, -4), ZIndex = 51 })
@@ -330,8 +330,8 @@ function Library:watermark(props)
 			Parent = inner,
 			BackgroundTransparency = 1,
 			AnchorPoint = Vector2.new(0, 0.5),
-			Position = UDim2.new(0, 5, 0.5, -1),
-			Size = UDim2.new(0, 16, 0, 16),
+			Position = UDim2.new(0, 6, 0.5, -1),
+			Size = UDim2.new(0, 14, 0, 14),
 			ScaleType = Enum.ScaleType.Fit,
 			ImageColor3 = WHITE,
 			ImageTransparency = 0,
@@ -342,7 +342,7 @@ function Library:watermark(props)
 	local label = self:label(inner, mark.text, { Position = UDim2.new(0, self.logo and 27 or 8, 0, 0), ZIndex = 53 })
 
 	self:connect(label:GetPropertyChangedSignal("TextBounds"), function()
-		outline.Size = UDim2.new(0, label.TextBounds.X + (self.logo and 35 or 16), 0, 26)
+		outline.Size = UDim2.new(0, label.TextBounds.X + (self.logo and 35 or 16), 0, 28)
 	end)
 
 	local wmFrom, wmStart, wmDragging
