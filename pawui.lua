@@ -88,7 +88,13 @@ local function isMove(input)
 	return input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch
 end
 
+local logoCache = {}
+
 local function loadLogo(image, source)
+	if logoCache[source] then
+		image.Image = logoCache[source]
+		return
+	end
 	task.spawn(function()
 		local function try(url)
 			image.Image = url
@@ -96,6 +102,9 @@ local function loadLogo(image, source)
 			local started = os.clock()
 			while not image.IsLoaded and os.clock() - started < 3 do
 				task.wait(0.1)
+			end
+			if image.IsLoaded then
+				logoCache[source] = url
 			end
 			return image.IsLoaded
 		end
@@ -130,6 +139,12 @@ end
 function Library:paint(fn)
 	table.insert(self.painters, fn)
 	fn(self.accent)
+	return fn
+end
+
+local function forget(array, value)
+	local index = table.find(array, value)
+	if index then table.remove(array, index) end
 end
 
 function Library:label(parent, text, props)
@@ -160,23 +175,29 @@ local function hitbox(parent, zindex)
 	})
 end
 
+-- One shared pair of input listeners serves every draggable element
 function Library:drag(target, onStart, onMove)
-	local active = false
 	self:connect(target.InputBegan, function(input)
 		if isPress(input) then
-			active = true
+			self.active = { input = input, move = onMove }
 			onStart(input)
 		end
 	end)
+end
+
+function Library:trackdrag()
 	self:connect(UserInputService.InputChanged, function(input)
-		if active and isMove(input) then
-			onMove(input)
-		end
+		local active = self.active
+		if not active or not isMove(input) then return end
+		-- on touch screens, ignore other fingers
+		if input.UserInputType == Enum.UserInputType.Touch and input ~= active.input then return end
+		active.move(input)
 	end)
 	self:connect(UserInputService.InputEnded, function(input)
-		if isPress(input) then
-			active = false
-		end
+		local active = self.active
+		if not active or not isPress(input) then return end
+		if input.UserInputType == Enum.UserInputType.Touch and input ~= active.input then return end
+		self.active = nil
 	end)
 end
 
@@ -190,6 +211,10 @@ end
 
 function Library.new(a, b)
 	local props = (a == Library and b) or a or {}
+	local logo = nil
+	if props.logo ~= false then
+		logo = type(props.logo) == "string" and props.logo or LOGO_ASSET
+	end
 	local self = setmetatable({
 		name = props.name or "Paw.hub",
 		accent = props.accent or props.color or ACCENT,
@@ -198,7 +223,7 @@ function Library.new(a, b)
 		key = props.key or Enum.KeyCode.RightShift,
 		storage = props.storage,
 		open = true,
-		logo = props.logo == false and nil or (type(props.logo) == "string" and props.logo or LOGO_ASSET),
+		logo = logo,
 		connections = {}, painters = {}, texts = {}, pages = {}, popups = {}, flags = {},
 	}, Library)
 
@@ -216,6 +241,7 @@ function Library.new(a, b)
 		Size = UDim2.new(0, 500, 0, 606),
 	})
 	self.outline = outline
+	self:trackdrag()
 	self:paint(function(c) outline.BackgroundColor3 = c end)
 
 	local black = bordered(outline, BLACK, EDGE, { Position = UDim2.new(0, 2, 0, 2), Size = UDim2.new(1, -4, 1, -4) })
@@ -281,6 +307,9 @@ function Library.new(a, b)
 end
 
 function Library:destroy()
+	if self.destroyed then return end
+	self.destroyed = true
+	self.active = nil
 	for _, connection in ipairs(self.connections) do
 		connection:Disconnect()
 	end
@@ -415,11 +444,11 @@ function Library:notify(props)
 	})
 	local card = bordered(slot, DARK, LINE, { Position = UDim2.new(-1.2, 0, 0, 0), ZIndex = 60 })
 	local strip = frame(card, { Size = UDim2.new(0, 2, 1, 0), BackgroundColor3 = self.accent, ZIndex = 61 })
-	self:paint(function(c) strip.BackgroundColor3 = c end)
-	self:label(card, props.title or props.Title or self.name, {
+	local painter = self:paint(function(c) strip.BackgroundColor3 = c end)
+	local title = self:label(card, props.title or props.Title or self.name, {
 		Position = UDim2.new(0, 10, 0, 3), Size = UDim2.new(1, -14, 0, 20), ZIndex = 61,
 	})
-	self:label(card, description, {
+	local body = self:label(card, description, {
 		Position = UDim2.new(0, 10, 0, 24), Size = UDim2.new(1, -14, 1, -28), ZIndex = 61,
 		TextWrapped = true, TextYAlignment = "Top",
 	})
@@ -428,6 +457,9 @@ function Library:notify(props)
 		TweenService:Create(card, TweenInfo.new(0.35, Enum.EasingStyle.Sine), { Position = UDim2.new(-1.2, 0, 0, 0) }):Play()
 		task.wait(0.35)
 		slot:Destroy()
+		forget(self.painters, painter)
+		forget(self.texts, title)
+		forget(self.texts, body)
 	end)
 end
 
@@ -631,7 +663,10 @@ function Section:slider(props)
 
 	local function move(input)
 		local alpha = math.clamp((input.Position.X - box.AbsolutePosition.X) / math.max(box.AbsoluteSize.X, 1), 0, 1)
-		element:set(min + (max - min) * alpha)
+		local value = clean(min + (max - min) * alpha)
+		if value ~= element.value then
+			element:set(value)
+		end
 	end
 	window:drag(hitbox(row), move, move)
 	return element
@@ -646,11 +681,9 @@ local function chooser(section, props, mode)
 	local shown = window:label(box, "", { Position = UDim2.new(0, 5, 0, 0), Size = UDim2.new(1, -22, 1, 0), ZIndex = 2, ClipsDescendants = true })
 	local sign = window:label(box, "+", { Position = UDim2.new(0, -6, 0, 0), TextXAlignment = "Right", ZIndex = 2 })
 
-	local visible = math.clamp(#options, 1, props.max or 4)
 	local menu = new("ScrollingFrame", {
 		Parent = row, Visible = false, ZIndex = 20, BackgroundColor3 = DARK, BorderColor3 = LINE,
-		Position = UDim2.new(0, 0, 0, 37), Size = UDim2.new(1, 0, 0, visible * 18),
-		CanvasSize = UDim2.new(0, 0, 0, #options * 18), ScrollBarThickness = 4,
+		Position = UDim2.new(0, 0, 0, 37), ScrollBarThickness = 4,
 	})
 	list(menu, 0)
 
@@ -659,24 +692,17 @@ local function chooser(section, props, mode)
 		start = table.clone(props.def or {})
 	end
 
-	local titles = {}
+	local titles, items, current = {}, {}, nil
 	local function selected(option)
 		if mode == "multibox" then
-			return table.find(element_value or {}, option) ~= nil
+			return table.find(current, option) ~= nil
 		end
-		return mode == "dropdown" and element_value == option
+		return mode == "dropdown" and current == option
 	end
 	local function draw()
 		for option, title in pairs(titles) do
 			title.TextColor3 = selected(option) and window.accent or WHITE
 		end
-	end
-	local current
-	selected = function(option)
-		if mode == "multibox" then
-			return table.find(current, option) ~= nil
-		end
-		return mode == "dropdown" and current == option
 	end
 
 	local element = section:element(props, start or (options[1] or ""), function(v)
@@ -695,23 +721,47 @@ local function chooser(section, props, mode)
 	end
 	table.insert(window.popups, { holder = menu, close = close })
 
-	for index, option in ipairs(options) do
-		local item = new("TextButton", {
-			Parent = menu, Text = "", BackgroundTransparency = 1, LayoutOrder = index,
-			Size = UDim2.new(1, 0, 0, 18), ZIndex = 21,
-		})
-		titles[option] = window:label(item, option, { Position = UDim2.new(0, 5, 0, 0), ZIndex = 21 })
-		window:connect(item.MouseButton1Click, function()
-			if mode == "multibox" then
-				local picked = table.clone(element.value)
-				local at = table.find(picked, option)
-				if at then table.remove(picked, at) else table.insert(picked, option) end
-				element:set(picked)
-			else
-				element:set(option)
-				close()
-			end
-		end)
+	-- builds the option list; calling it again reuses the same dropdown
+	local function build(newOptions)
+		for _, item in ipairs(items) do
+			item.connection:Disconnect()
+			forget(window.connections, item.connection)
+			forget(window.texts, item.title)
+			item.button:Destroy()
+		end
+		table.clear(items)
+		table.clear(titles)
+
+		menu.Size = UDim2.new(1, 0, 0, math.clamp(#newOptions, 1, props.max or 4) * 18)
+		menu.CanvasSize = UDim2.new(0, 0, 0, #newOptions * 18)
+
+		for index, option in ipairs(newOptions) do
+			local button = new("TextButton", {
+				Parent = menu, Text = "", BackgroundTransparency = 1, LayoutOrder = index,
+				Size = UDim2.new(1, 0, 0, 18), ZIndex = 21,
+			})
+			local title = window:label(button, option, { Position = UDim2.new(0, 5, 0, 0), ZIndex = 21 })
+			titles[option] = title
+			local connection = window:connect(button.MouseButton1Click, function()
+				if mode == "multibox" then
+					local picked = table.clone(element.value)
+					local at = table.find(picked, option)
+					if at then table.remove(picked, at) else table.insert(picked, option) end
+					element:set(picked)
+				else
+					element:set(option)
+					close()
+				end
+			end)
+			table.insert(items, { button = button, title = title, connection = connection })
+		end
+		draw()
+	end
+	build(options)
+
+	function element:refresh(newOptions)
+		close()
+		build(newOptions)
 	end
 	window:paint(draw)
 
@@ -915,20 +965,18 @@ function Section:configloader()
 	local storage = window.storage or memory()
 	local typed = self:textbox({ name = "config name", placeholder = "Name" })
 	local holder = self:row(36)
-	local picker
+	local scratch = setmetatable({ window = window, content = holder, count = 0 }, Section)
+	local picker = scratch:dropdown({ name = "saved configs", options = {}, def = "none" })
 
 	local function refresh(select)
-		if picker then picker:Destroy() end
-		picker = frame(holder, { BackgroundTransparency = 1, Size = UDim2.new(1, 0, 1, 0) })
-		local scratch = setmetatable({ window = window, content = picker, count = 0 }, Section)
 		local names = storage.list()
-		local chosen = select or names[1] or "none"
-		refresh_value = scratch:dropdown({ name = "saved configs", options = names, def = chosen })
+		picker:refresh(names)
+		picker:set(select or names[1] or "none", true)
 	end
 	refresh()
 
 	local function chosen()
-		local name = refresh_value.value
+		local name = picker.value
 		if table.find(storage.list(), name) then return name end
 		window:notify({ description = "No config selected" })
 		return nil
