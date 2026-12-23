@@ -16,13 +16,16 @@ do
 end
 
 local function decodeBase64(b64)
-	if type(crypt) == "table" and type(crypt.base64decode) == "function" then
-		local ok, res = pcall(crypt.base64decode, b64)
-		if ok and type(res) == "string" and #res > 0 then return res end
+	if type(crypt) == "table" then
+		local fn = crypt.base64decode or (type(crypt.base64) == "table" and crypt.base64.decode)
+		if type(fn) == "function" then
+			local ok, res = pcall(fn, b64)
+			if ok and type(res) == "string" and string.sub(res, 1, 4) == "\137PNG" then return res end
+		end
 	end
 	if type(base64) == "table" and type(base64.decode) == "function" then
 		local ok, res = pcall(base64.decode, b64)
-		if ok and type(res) == "string" and #res > 0 then return res end
+		if ok and type(res) == "string" and string.sub(res, 1, 4) == "\137PNG" then return res end
 	end
 	local out = {}
 	local n = #b64
@@ -46,23 +49,20 @@ end
 
 local cachedLogoAsset = nil
 local function loadLogoAsset()
-	if cachedLogoAsset ~= nil then
-		return cachedLogoAsset or nil
+	if cachedLogoAsset then
+		return cachedLogoAsset
 	end
-	local assetFn = getcustomasset or getsynasset
+	local assetFn = getcustomasset or getsynasset or (type(syn) == "table" and syn.getcustomasset)
 	if type(writefile) ~= "function" or type(assetFn) ~= "function" then
-		cachedLogoAsset = false
 		return nil
 	end
 	local ok, raw = pcall(decodeBase64, LOGO_B64)
-	if not ok or type(raw) ~= "string" or #raw == 0 then
-		cachedLogoAsset = false
+	if not ok or type(raw) ~= "string" or string.sub(raw, 1, 4) ~= "\137PNG" then
 		return nil
 	end
 	local path = "PawHub_logo.png"
 	local wrote = pcall(writefile, path, raw)
 	if not wrote then
-		cachedLogoAsset = false
 		return nil
 	end
 	local got, uri = pcall(assetFn, path)
@@ -70,7 +70,6 @@ local function loadLogoAsset()
 		cachedLogoAsset = uri
 		return uri
 	end
-	cachedLogoAsset = false
 	return nil
 end
 
@@ -262,6 +261,7 @@ function Library.new(a, b)
 			Size = UDim2.new(0, 16, 0, 16),
 			ScaleType = Enum.ScaleType.Fit,
 			Image = self.logo,
+			ZIndex = 5,
 		})
 	end
 	self:label(titlebar, self.name, { Position = UDim2.new(0, self.logo and 24 or 6, 0, 0) })
