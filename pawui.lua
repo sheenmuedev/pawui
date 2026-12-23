@@ -225,7 +225,8 @@ function Library.new(a, b)
 		local image = new("ImageLabel", {
 			Parent = titlebar,
 			BackgroundTransparency = 1,
-			Position = UDim2.new(0, 4, 0, 2),
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, 5, 0.5, 0),
 			Size = UDim2.new(0, 16, 0, 16),
 			ScaleType = Enum.ScaleType.Fit,
 			ImageColor3 = WHITE,
@@ -234,7 +235,7 @@ function Library.new(a, b)
 		})
 		loadLogo(image, self.logo)
 	end
-	self:label(titlebar, self.name, { Position = UDim2.new(0, self.logo and 24 or 6, 0, 0) })
+	self:label(titlebar, self.name, { Position = UDim2.new(0, self.logo and 27 or 6, 0, 0) })
 
 	local main = bordered(back, DARK, LINE, { Position = UDim2.new(0, 5, 0, 20), Size = UDim2.new(1, -10, 1, -25) })
 	self.tabbar = frame(main, {
@@ -328,8 +329,9 @@ function Library:watermark(props)
 		local image = new("ImageLabel", {
 			Parent = inner,
 			BackgroundTransparency = 1,
-			Position = UDim2.new(0, 5, 0, 3),
-			Size = UDim2.new(0, 18, 0, 18),
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, 5, 0.5, 0),
+			Size = UDim2.new(0, 16, 0, 16),
 			ScaleType = Enum.ScaleType.Fit,
 			ImageColor3 = WHITE,
 			ImageTransparency = 0,
@@ -340,7 +342,7 @@ function Library:watermark(props)
 	local label = self:label(inner, mark.text, { Position = UDim2.new(0, self.logo and 27 or 8, 0, 0), ZIndex = 53 })
 
 	self:connect(label:GetPropertyChangedSignal("TextBounds"), function()
-		outline.Size = UDim2.new(0, label.TextBounds.X + (self.logo and 38 or 20), 0, 26)
+		outline.Size = UDim2.new(0, label.TextBounds.X + (self.logo and 35 or 16), 0, 26)
 	end)
 
 	local wmFrom, wmStart, wmDragging
