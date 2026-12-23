@@ -48,28 +48,47 @@ local function decodeBase64(b64)
 end
 
 local cachedLogoAsset = nil
+local function findAssetFn()
+	local env = type(getgenv) == "function" and getgenv() or nil
+	return getcustomasset
+		or getsynasset
+		or (env and (env.getcustomasset or env.getsynasset))
+		or (type(syn) == "table" and syn.getcustomasset)
+end
+
 local function loadLogoAsset()
 	if cachedLogoAsset then
 		return cachedLogoAsset
 	end
-	local assetFn = getcustomasset or getsynasset or (type(syn) == "table" and syn.getcustomasset)
-	if type(writefile) ~= "function" or type(assetFn) ~= "function" then
+	local assetFn = findAssetFn()
+	if type(writefile) ~= "function" then
+		warn("[PawHub] Logo skipped: writefile not supported by executor")
+		return nil
+	end
+	if type(assetFn) ~= "function" then
+		warn("[PawHub] Logo skipped: getcustomasset not supported by executor")
 		return nil
 	end
 	local ok, raw = pcall(decodeBase64, LOGO_B64)
 	if not ok or type(raw) ~= "string" or string.sub(raw, 1, 4) ~= "\137PNG" then
+		warn("[PawHub] Logo skipped: base64 decode failed")
 		return nil
 	end
 	local path = "PawHub_logo.png"
-	local wrote = pcall(writefile, path, raw)
+	local wrote, writeErr = pcall(writefile, path, raw)
 	if not wrote then
+		warn("[PawHub] Logo skipped: writefile failed -", tostring(writeErr))
 		return nil
+	end
+	if type(isfile) == "function" and not isfile(path) then
+		task.wait(0.05)
 	end
 	local got, uri = pcall(assetFn, path)
 	if got and type(uri) == "string" and uri ~= "" then
 		cachedLogoAsset = uri
 		return uri
 	end
+	warn("[PawHub] Logo skipped: getcustomasset failed -", tostring(uri))
 	return nil
 end
 
