@@ -2,6 +2,55 @@ if not game:IsLoaded() then
 	game.Loaded:Wait()
 end
 
+-- Key verification (prevents loading if hub key check was bypassed)
+do
+	local KEY_CACHE_FILE = "pawhub_key.json"
+	local KEY_TTL_SECONDS = 24 * 60 * 60
+	local LINK_ID = nil
+	local HttpService = game:GetService("HttpService")
+
+	local function verifyHubKey()
+		if type(isfile) ~= "function" or type(readfile) ~= "function" or not isfile(KEY_CACHE_FILE) then
+			return false, "No saved key found. Run Paw.Hub loader first."
+		end
+		local readOk, raw = pcall(readfile, KEY_CACHE_FILE)
+		if not readOk or type(raw) ~= "string" or raw == "" then
+			return false, "Could not read saved key."
+		end
+		local decOk, cached = pcall(function()
+			return HttpService:JSONDecode(raw)
+		end)
+		if not decOk or type(cached) ~= "table" or type(cached.key) ~= "string" or type(cached.savedAt) ~= "number" then
+			return false, "Invalid saved key format."
+		end
+		local age = os.time() - cached.savedAt
+		if age < 0 or age >= KEY_TTL_SECONDS then
+			return false, "Saved key expired."
+		end
+		local key = string.gsub(cached.key, "%s", "")
+		if key == "" then
+			return false, "Empty key."
+		end
+		local apiOk, data = pcall(function()
+			local url = "https://work.ink/_api/v2/token/isValid/" .. HttpService:UrlEncode(key)
+			return HttpService:JSONDecode(game:HttpGet(url))
+		end)
+		if not apiOk or type(data) ~= "table" or data.valid ~= true then
+			return false, "Key is invalid or expired on work.ink."
+		end
+		if LINK_ID and (type(data.info) ~= "table" or tostring(data.info.linkId) ~= tostring(LINK_ID)) then
+			return false, "Key is for a different link."
+		end
+		return true
+	end
+
+	local keyOk, keyErr = verifyHubKey()
+	if not keyOk then
+		warn("[PawHub WordBattle] Access denied: " .. tostring(keyErr))
+		return
+	end
+end
+
 if type(_G.PawHubUnload) == "function" then
 	pcall(_G.PawHubUnload)
 end
