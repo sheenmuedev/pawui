@@ -1,1 +1,979 @@
-local _eo=(function(v0,v1,v2,v3)local v4={}return function(v5)local v6=v4[v5]if v6==nil then local v7=v3[v5]local v8={}for v9=1,#v7[1] do v8[v9]=v1((v0(v7[1],v9)-v7[2]-v9*v7[3])%256)end v6=v2(v8)v4[v5]=v6 end return v6 end end)(string.byte,string.char,table.concat,{{"\182\232\004\028\080\104\145\179",45,35},{"\079\209\071\185\050\111\218\080\009\110\250\039\214\078\207\057\188\031\168\028\132\007\110\240\101\225\072\199\067\115\030\160\020\076\006\113\228\090\217\078\204\050\167\030\165\212\139\242\126\242\092\152\081\186\049\180\230\149\008\122\243\120\170\094\200\070\193\248\175\022\162\022\128\187\111\238\080",113,118},{"\106\227\080\185\041\093\191\044\220\056\187\223\133\244\108\205\071\161\033\140\235\101\195\060\168\027\121\239\098\137\043\164\015\062\224\096\207\047\095\002\120\222\080\186\049\147\197\124\225\081\176\044\085\000\097\224\078\172\038\080\005\106\218\057\181\014\125\245\102\203\049\107\030\143\248",149,109},{"\088\181\055\148\013\102\207\083\183\038\132\238\089\216\068\168\013\115\247\091\202\040\163\202\124\236\084",124,108},{"\167\234\193",90,14},{"\029\002\251\253\238",177,248},{"\197\160\151\147\074\093\048\212\241\239\216\176\116\121\114\088\054\021\243\156\168\169\151\128\095\068\230\032\001\152\202\179\139\116\022\076\035\031\003\221\136\172\155\109\044\248",132,230},{"\001\001\218\214\166\151\124",205,228},{"\199\166\125\069\014\212\158\125\058\005\192\173\116\067\254\208\154",169,204},{"\055\128\159\170\226\021\063\088\120\160",191,38},{"\210\030\062\121\126\209\001\052\097\110\174\233\027\060\100\148",79,46},{"\128\168\198\221\243\244\020\018\069\076\110",21,21},{"\214\022\065\098\146\183\208\250\036",87,40},{"\134\204\007\060\116\152\217",1,51},{"\124\109\080\031",94,215},{"\103\113\116\111\086\091\083",30,247},{"\243\029\043\081\089\109",139,21},{"\216\006\007\001\006\006",147,2},{"\235\116\205\050\143\249\078",70,96},{"\187\105\020\184\106\016",155,173},{"\233\103\188\001\053\181\251",84,82},{"\012\139\182\047\254\072",53,124},{"\021\228\165\098\030\201\145\076",8,186},{"\004\151\006\111\221\091\204",72,112},{"\171\111\031\185\107\005\172\080",196,165},{"\209\026\097\145\214\014",69,58},{"\014\063\104\114\070\131\196\210\239\012\029\238\014\082\136\143\182\135",174,24},{"\048\226\109\027\157\064\171\111\249",74,150},{"\010\103\195\251\073\114\200\000",116,73},{"\008\028\013\001\239",208,239},{"\168\179\154\066\063\031\005",136,222},{"\027\177\050\162",70,126},{"\128\049\217\110",142,159},{"\227\067\111\156\196\240",116,45},{"\146\246\095\105\214\086\150\167\007\077\215\066\152\221\236\097\211\057\140\215\035",239,83},{"\107\062\022\143\107\090\009\137\167\013\006\224\165\089\215\187\156\113\051\237\168",89,194},{"\196\029\065\097\055\144\218\246\016\066",94,37},{"\017\038\058\042\048\233\240\235\035\060\064\059\052",195,1},{"\022\063\101\124\136\164\180\215",172,23},{"\144\083\232\123\038",158,158},{"\254\040\090\153",97,49},{"\219\120\245\119\226\105\145\017\133\050\205\052\193\060\180",27,122},{"\026\156\037\177\072",29,139},{"\253\084\170\220\036\031\131\248\059\116\193\005",109,67},{"\194\202\168\148\122\110\092",132,233},{"\075\185\024\117",168,86},{"\240\144\250\114\243\099\149\045\216\078\192\232\147\047\157\009\141",52,119},{"\124\184\223\002\026\087\132\163\192",243,40},{"\034\131\182\235\044\097\086\191\029\078\139",146,60},{"\177\205\180\151\147\125\125\087\069",122,239},{"\180\209\206\199\172\177\175",115,248},{"\030\226\152\076\005\210\147\071\007",235,191},{"\021\221\144\050\158\129\082\000\159\098\003\181\119",14,176},{"\239\224\220\199\187\200\194\185\161\173\151\146\157",127,249},{"\031\041\005\227\205\171\073\097\099\061\034\006",230,229},{"\083\149\153\161",40,11},{"\240\073\166",25,96},{"\010\032\035\042\041\224\006\041\050\041\067",180,2},{"\230",107,8},{"\006\178\107\040\221\137\070\255\190\107\059",218,184},{"\058\134\157\176\220\246\038\048\078\041\115\172\223\248\024\053\081\108\133\095\168\230\016\047\063\107",211,31},{"\116\107\077\043\034\253\242\219\208\186\149\140",34,234},{"\040\097\134\169\224\251\038\074\098\146\107\196\014\042\078\036\084\110\185\001\053",180,37},{"\082\076\056\044\017\026\005\254",233,245},{"\119\175\178\177\102\156\179\198\200\211\126\209\212\138\193\230\232\227\233\231",50,4},{"\131\002\108\210\045\171\009\131\236\094",183,107},{"\122\235\069\076\216\069\157\228\245\118\228\066\144\242\059",216,85},{"\048\191\087\219\123\007\163",48,147},{"\255\076\156\125\237\062\122\165\154\255\081\147\197\011\056",121,57},{"\047\053\094\087\118\129\156",176,18},{"\197\038\092\169\218\028\087\134\211\022\019\053\157\252\042\105\170\235\032\035\095\155",69,60},{"\238\184\093\003\174\090\200\086\039\234\154\059",246,168},{"\032\234\144\053\170\057\016\218\130\034",35,169},{"\110\123\110\016\047\053\058\027\018\214\174\173",40,242},{"\172\175\174\159\134\125\109\016\035\062\036\023\016\002\240\235\221\148\107\108",104,241},{"\098\124\143\156\142\159\089\147\190\187\182\119\168\200\226",15,6},{"\203\229\024\069\087\136\161\220\007\036\063\095\145\177\235",56,38},{"\143\204\219\232\187\245\048\086\111\051\130\178\205\215\171\241\042\074",35,24},{"\145\037\137\240\108\133\035\160\025\132\229\086\192\221\106\255\095\204\063\171\019\136\244",227,107},{"\213\013\048\066\030\096\159\210\242\010\035",94,32},{"\050\252\150\051\229\121\025\118\106\253\172\077\228\139\043\126\118\015\179\070\163\134\049\199\106\019\181\083\254\160\251",78,161},{"\039\041\022\242\152\181\193\157\135\111\103\082\045\036\188\213\230\191\182\154\121\123",230,234},{"\045\147\233\077\175\033\134\219\076\157\017\124\207\064\158\247\115",86,100},{"\059\121\130\135\066\111\158\175\185\199\195\136\190\225\250\004\255\022",240,10},{"\237\215\172\125\067\029\248\213\171\133\077",182,214},{"\195\226\227\221\219\199\124\162\181\190\184\163\170\082\127\154\146\123\136\115\111\123",134,250},{"\231\027\071\084\112\153\181",132,27},{"\141\035\175\031\149\029\152",206,122},{"\012\005\000\244\236\210\192\200\189\175\146\153\126\116\122",181,244},{"\255\180\052\176\226\151\045\178\043\103\010\184\057\190\064",61,129},{"\057\202\070\190\043\171\053\178\051\177",91,125},{"\162\159\111\067\020\144\130\117\076\031\247\112\116\089\045\245",144,208},{"\197\067\180\041\155\247\125\226\093\193\064\166\030\140\245",242,113},{"\009\047\046\028\217\230\228\226",207,249},{"\023\135\240\072\161\006\110\214",83,99},{"\249\094\152\218\186\035\120\166\225\028\057\141",125,57},{"\039\086\138\095\151\226\237",185,30},{"\072\101\087\065\046\030\203\236\249\223\210\197\154\166\109\068",20,241},{"\057\191\042\154\249\105\146\050\175\043\143\003\116",119,109},{"\235\097\181\011\104\194\194\057\185\010\097\184",86,84},{"\072\236\142\050\221\133\018\184\102\005\170\079",69,162},{"\080\000\161\064\131\079\002\146\042\199\088\171\110\032\204",107,152},{"\011\050\106\160\185\244\029\096",111,47},{"\230\012\036\061\247\063\090\126\128\158\170\175\209\219",130,17},{"\190\243\058\130\170\002\044\127\176\253\056\108\189\246",11,64},{"\002\183\107\003\168\086\212\167\064",10,165},{"\175\241\056\058\152\182\220\037\089\124\156\239\018\067\114\177\227\005\067",46,49},{"\186\018\045\101\137",72,44},{"\150\188\228\245\226\012\034\058\086",45,21},{"\061\203\068\172\222\135\031\135\253\113\245\108\211\086",112,118},{"\158\006\112\195\232\114\200\031\113\199",243,87},{"\129",10,74},{"\016\254\210\085\085\060\034\228\188\097\026",233,211},{"\150\007",13,105},{"\209",15,153},{"\136\062\127\232\100\041\077\196\118\183\109\221",236,119},{"\030\092\149",167,42},{"\163\138\101\073\028\004",117,218},{"\092\189\010\105\177\239\073\156\232",192,77},{"\235\078\124\013\059",48,96},{"\009\192\083\229\096\023\154\065\217",31,150},{"\032",235,6},{"\049",134,108},{"\094\104\077\051\030\010\184\134",38,232},{"\004\191\086\236\082\210\165\053\213\108\007",22,154},{"\229\219\173\126\031\218\222\212\169\125\081\029\251\214",188,213},{"\018\110\181\235\026\122",119,68},{"\014\156\021\125\208\104\222\086\215\081\184\045",65,118},{"\163\120\042\213\139\057",156,180},{"\121\035\201\097\239\141\036\110\040\234\119\017\177\074\223\129\026\120\246",142,152},{"\216\204\162\113\068\005\194\178\110\078\031",198,207},{"\078\157\199\242\034\083\070\089\169\251\047\092\141\176\226\008\238\103\141\201\246\020\078",209,45},{"\122\021\140\002\072\168\069\196\069\191\061\169",172,122},{"\223\013\029\038\051\046\030\064\088\097\091\113",147,9},{"\109\182\245\037\070\131\132\217\016\068\102\159",241,48},{"\059\148\220\024\076\171",163,68},{"\073\165\000\055\132\169\026\088",180,72},{"\083\120\156\156\178\160\228\230\002",245,17},{"\242\155\067\195\106\242\118\041\188\082",10,150},{"\168\070\158\043\183\031\157",230,121},{"\029\062\078\082\059\116\128\144\157",189,12},{"\149\229\010\070\102\151\193\223\027\077\057\074\122\228\203\077\112\158\187\245",38,43},{"\169\165\112\076\038\254\147\113\137\030\028\030\240\206\164\135\085\230\022\231\195\142\118\010",132,217}});if not game:IsLoaded()then game.Loaded:Wait()end if type(_G.PawHubUnload)==_eo(1)then pcall(_G.PawHubUnload)end local _a=_eo(2)local _b=_eo(3)local _c=_eo(4)local _d do local _e,_f=pcall(function()return loadstring(game:HttpGet(_a.._eo(5)..os.time()))()end)if not _e or type(_f)~=_eo(6)then warn(_eo(7)..tostring(_f))return end _d=_f end local _g=game:GetService(_eo(8))local _h=game:GetService(_eo(9))local _i=game:GetService(_eo(10))local _j=game:GetService(_eo(11))local _k=game:GetService(_eo(12))local _l=game:GetService(_eo(13))local _m=_g.LocalPlayer local _n=_h:WaitForChild(_eo(14))local _o=_n:WaitForChild(_eo(15))local _p=_n:WaitForChild(_eo(16))local _q=require(_h:WaitForChild(_eo(17)):WaitForChild(_eo(18)))local _r=require(_h:WaitForChild(_eo(17)):WaitForChild(_eo(19)))local _s=(_q.Game and _q.Game.MinLetters)or(-1482+1484)local _t=(_q.Game and _q.Game.MaxLetters)or(-129+174)local _u=(_q.Game and _q.Game.TimeBoostLimitPerTurn)or(-3641+3643)local _v={}if type(_q.ExtraBlockedWords)==_eo(6)then for _w,_x in ipairs(_q.ExtraBlockedWords)do if type(_x)==_eo(20)then _v[_x:lower()]=true end end end local _y={q=(-9596+9606),x=(-6156+6165),z=(645-636),j=(-7625+7633),v=(-236+242),k=(1489-1484),w=(1083-1079),y=(-4355+4359),b=(9642-9639),f=(3688-3685),g=(-2115+2118),p=(-6181+6184),u=(4580-4577),}local _z=false local _A={}local function _B(_C)if _C then table.insert(_A,_C)end return _C end local function _D(_E)if not _E or not _E.screen then return end _E.screen.DisplayOrder=(2147487353-3706)_E.screen.IgnoreGuiInset=true pcall(function()local _F=(type(gethui)==_eo(1)and gethui())or game:GetService(_eo(21))if _F then _E.screen.Parent=_F end end)end local _H={loaded=false,loading=false,wordCount=(-7887+7887),by1={},by2={},by3={},}local function _I(_J,_K,_L,_M)local _N=_J[_K]if not _N then _N={}_J[_K]=_N end local _O=_N[_L]if not _O then _O={}_N[_L]=_O end _O[#_O+(1340-1339)]=_M end local function _P(_Q)if _H.loaded or _H.loading then return end _H.loading=true task.spawn(function()local _R=nil if type(isfile)==_eo(1)and type(readfile)==_eo(1)and isfile(_c)then local _S,_T=pcall(readfile,_c)if _S and type(_T)==_eo(20)and#_T>(104183-4183)then _R=_T end end if not _R then local _U,_V=pcall(function()return game:HttpGet(_b)end)if _U and type(_V)==_eo(20)and#_V>(94904+5096)then _R=_V if type(writefile)==_eo(1)then pcall(writefile,_c,_R)end end end if _z or not _R then _H.loading=false return end local _W,_X,_Y={},{},{}local _Z=(3522-3522)for _ba in _R:gmatch(_eo(22))do local _bb=#_ba if _bb>=_s and _bb<=_t and not _v[_ba]then _I(_W,_ba:sub((-6176+6177),(8061-8060)),_bb,_ba)_I(_X,_ba:sub((3689-3688),(-7576+7578)),_bb,_ba)if _bb>=(1711-1708)then _I(_Y,_ba:sub((803-802),(-7206+7209)),_bb,_ba)end _Z+=(-5469+5470)if _Z%(25178+4822)==(1007-1007)then task.wait()if _z then _H.loading=false return end end end end _H.by1=_W _H.by2=_X _H.by3=_Y _H.wordCount=_Z _H.loaded=true _H.loading=false if _Q then pcall(_Q,_Z)end end)end local _bc={tableId=nil,activeUserId=nil,letters=nil,deadline=nil,duration=nil,tries=(-4067+4067),boostsUsed=(-6852+6852),iceUntil=nil,wordAccepted=false,choosing=false,usedWords={},sessionBlacklist={},turnToken=(-5788+5788),lastTypedWord=nil,lastSubmittedWord=nil,}local function _bd()_bc.turnToken+=(-8362+8363)_bc.activeUserId=nil _bc.letters=nil _bc.deadline=nil _bc.iceUntil=nil _bc.wordAccepted=false _bc.choosing=false table.clear(_bc.usedWords)end local function _be(_bf)if type(_bf)~=_eo(20)then return""end local _bg,_bh=pcall(_r.fromLatin,_bf)if _bg and type(_bh)==_eo(20)then return _bh:lower()end return _bf:lower()end local function _bi(_bj,_bk,_bl,_bm,_bn)if not _H.loaded or type(_bj)~=_eo(6)or#_bj==(3324-3324)then return{}end _bn=_bn or(-9194+9202)_bl=math.max(_s,_bl or(4704-4702))_bm=math.min(_t,_bm or(2031-2011))if _bm<_bl then _bm=_bl end local _bo={}if _bk==_eo(23)then for _bp=_bl,_bm do _bo[#_bo+(4632-4631)]=_bp end elseif _bk==_eo(24)then for _bq=_bm,_bl,-(216-215)do _bo[#_bo+(1278-1277)]=_bq end elseif _bk==_eo(25)then local _br=math.clamp((86-81),_bl,_bm)_bo[#_bo+(176-175)]=_br for _bs=(6361-6360),(_bm-_bl)do if _br+_bs<=_bm then _bo[#_bo+(-4313+4314)]=_br+_bs end if _br-_bs>=_bl then _bo[#_bo+(-8313+8314)]=_br-_bs end end else for _bt=_bl,_bm do _bo[#_bo+(4451-4450)]=_bt end if _bk==_eo(26)then for _bu=#_bo,(5880-5878),-(3679-3678)do local _bv=math.random((1226-1225),_bu)_bo[_bu],_bo[_bv]=_bo[_bv],_bo[_bu]end end end local _bw={}local _bx={}local _by=(_bk==_eo(27))and(-3693+3873)or(_bk==_eo(26)and(-2297+2357)or _bn)for _bz,_bA in ipairs(_bj)do if type(_bA)==_eo(20)and _bA~=""then local _bB=_be(_bA)local _bC=#_bB local _bD if _bC>=(-7719+7722)then _bD=_H.by3[_bB:sub((-9770+9771),(7474-7471))]elseif _bC==(5285-5283)then _bD=_H.by2[_bB]elseif _bC==(-5413+5414)then _bD=_H.by1[_bB]end if _bD then for _bE,_bF in ipairs(_bo)do if _bF>_bC then local _bG=_bD[_bF]if _bG and#_bG>(-6558+6558)then local _bH=#_bG local _bI=(_bC<=(4335-4332)and _bk~=_eo(27))and math.random((761-760),_bH)or(5471-5470)local _bJ=(497-497)local _bK=(_bC>(-8946+8949)or _bk==_eo(27))and _bH or math.min(_bH,(8703-8663))for _bL=(7405-7405),_bK-(3711-3710)do local _bM=((_bI-(-1260+1261)+_bL)%_bH)+(-6922+6923)local _bN=_bG[_bM]if(_bC<=(-5128+5131)or _bN:sub((9290-9289),_bC)==_bB)then if not _bc.usedWords[_bN]and not _bc.sessionBlacklist[_bN]and not _bx[_bN]then _bx[_bN]=true _bw[#_bw+(3567-3566)]=_bN if#_bw>=_by then break end end end _bJ+=(-8016+8017)end end end if#_bw>=_by then break end end end end if#_bw>=_by then break end end if#_bw==(4969-4969)then return{}end if _bk==_eo(27)then table.sort(_bw,function(_bO,_bP)local _bQ=_y[_bO:sub(-(-9381+9382))]or(5529-5529)local _bR=_y[_bP:sub(-(7015-7014))]or(-1080+1080)if _bQ~=_bR then return _bQ>_bR end if#_bO~=#_bP then return#_bO<#_bP end return _bO<_bP end)elseif _bk==_eo(26)then for _bS=#_bw,(1824-1822),-(2626-2625)do local _bT=math.random((2626-2625),_bS)_bw[_bS],_bw[_bT]=_bw[_bT],_bw[_bS]end end local _bU={}for _bV=(-859+860),math.min(_bn,#_bw)do _bU[_bV]=_bw[_bV]end return _bU end local function _bW()local _bX=_m:FindFirstChild(_eo(28))if not _bX then return nil,nil end local _bY=_bX:FindFirstChild(_eo(29))if not _bY then return nil,nil end local _bZ=_bY:FindFirstChild(_eo(30))if not _bZ then return nil,nil end local _ca=_bZ:FindFirstChild(_eo(31))local _cb=_ca and _ca:FindFirstChild(_eo(32))local _cc=_bZ:FindFirstChild(_eo(33))local _cd=_cc and _cc:FindFirstChild(_eo(34))return _cb,_cd end local function _ce(_cf,_cg)if _cg and type(firesignal)==_eo(1)then firesignal(_cg.Activated)return true end if _cf and type(firesignal)==_eo(1)then firesignal(_cf.FocusLost,true)return true end return false end local _ch=_d.new({name=_eo(35),watermark=_eo(36),key=Enum.KeyCode.Delete,accent=Color3.fromRGB((10008-9753),(-4815+4960),(1119-939)),textsize=(-5758+5771),})_D(_ch)_ch.outline.Size=UDim2.new((-6345+6345),(3622-3102),(-1223+1223),(-7909+8319))local _ci=_ch:page({name=_eo(37)})local _cj=_ch:page({name=_eo(38)})local _ck=_ch:page({name=_eo(39)})local _cl=_ci:section({name=_eo(40),side=_eo(41),size=(661-321)})local _cm=_ci:section({name=_eo(42),side=_eo(43),size=(-4889+5229)})local _cn=_cj:section({name=_eo(44),side=_eo(41),size=(-2765+3105)})local _co=_cj:section({name=_eo(45),side=_eo(43),size=(9299-8959)})local _cp=_ck:section({name=_eo(18),side=_eo(41),size=(-7271+7551)})local _cq=_ck:section({name=_eo(46),side=_eo(43),size=(8140-7860)})local _cr=_cl:toggle({name=_eo(47),def=false,pointer=_eo(48)})local _cs=_cl:dropdown({name=_eo(49),options={_eo(50),_eo(51)},def=_eo(50),pointer=_eo(52),})local _ct=_cl:dropdown({name=_eo(53),options={_eo(25),_eo(23),_eo(24),_eo(27),_eo(26)},def=_eo(25),pointer=_eo(54),})local _cu=_cl:slider({name=_eo(55),min=(6012-5972),max=(-2491+2751),def=(-2353+2468),measurement=_eo(56),pointer=_eo(57),})local _cv=_cl:slider({name=_eo(58),min=0.05,max=2.0,def=0.35,rounding=false,measurement=_eo(59),pointer=_eo(60),})local _cw=_cl:toggle({name=_eo(61),def=true,pointer=_eo(62)})local _cx=_cl:toggle({name=_eo(63),def=false,pointer=_eo(64)})local _cy=_cl:toggle({name=_eo(65),def=true,pointer=_eo(66)})local _cz=_cm:slider({name=_eo(67),min=(7214-7212),max=(106-91),def=(5043-5040),pointer=_eo(68)})local _cA=_cm:slider({name=_eo(69),min=(-4611+4614),max=(-2946+2971),def=(-5441+5453),pointer=_eo(70)})local _cB=_ch:label(_cm:row((-7150+7166)),_eo(71))local _cC=_ch:label(_cm:row((-6384+6400)),_eo(72))local _cD=_ch:label(_cm:row((-9793+9809)),_eo(73))local _cE=_ch:label(_cm:row((-5848+5864)),_eo(74))local _cF=_ch:label(_cm:row((-846+862)),_eo(75))local _cG _cl:keybind({name=_eo(76),def=Enum.KeyCode.F1,pointer=_eo(77),onpress=function()if _cG then _cG(true)end end,})_cm:button({name=_eo(78),callback=function()if _cG then _cG(true)end end,})_cm:button({name=_eo(79),callback=function()table.clear(_bc.sessionBlacklist)_cF.Text=_eo(75)_ch:notify({title=_eo(80),description=_eo(81),duration=2.5})end,})local _cH=_cn:toggle({name=_eo(82),def=true,pointer=_eo(83)})local _cI=_cn:toggle({name=_eo(84),def=false,pointer=_eo(85)})local _cJ=_cn:dropdown({name=_eo(86),options={_eo(87),_eo(88),_eo(26)},def=_eo(87),pointer=_eo(89),})local _cK=_cn:toggle({name=_eo(90),def=false,pointer=_eo(91)})local _cL=_cn:slider({name=_eo(92),min=1.0,max=6.0,def=2.5,rounding=false,measurement=_eo(59),pointer=_eo(93),})local _cM=_co:toggle({name=_eo(94),def=true,pointer=_eo(95)})_co:button({name=_eo(96),callback=function()if type(setclipboard)==_eo(1)then setclipboard(tostring(game.PlaceId))_ch:notify({title=_eo(97),description=_eo(98)..tostring(game.PlaceId),duration=2.5})end end,})_co:button({name=_eo(99),callback=function()if type(_G.PawHubUnload)==_eo(1)then _G.PawHubUnload()end end,})_cp:configloader()_cq:colorpicker({name=_eo(100),def=Color3.fromRGB((9552-9297),(-5689+5834),(-8194+8374)),pointer=_eo(101),callback=function(_cN)_ch:settheme(_cN)end,})_cq:keybind({name=_eo(102),def=Enum.KeyCode.Delete,pointer=_eo(103),callback=function(_cO)local _cP=Enum.KeyCode[_cO]if _cP then _ch:setkey(_cP)end end,})_cq:toggle({name=_eo(104),def=true,pointer=_eo(105),callback=function(_cQ)if _ch.watermarkObj and _ch.watermarkObj.toggle then _ch.watermarkObj:toggle(_cQ)end end,})local _cR=Instance.new(_eo(106))_cR.Name=_eo(107)_cR.ResetOnSpawn=false _cR.DisplayOrder=(2147474298+9348)_cR.IgnoreGuiInset=true _cR.Enabled=false pcall(function()local _cS=(type(gethui)==_eo(1)and gethui())or game:GetService(_eo(21))if _cS then _cR.Parent=_cS else _cR.Parent=_m:WaitForChild(_eo(28))end end)local _cT=Instance.new(_eo(108))_cT.Size=UDim2.new((-7574+7574),(-7037+7247),(5877-5877),(445-291))_cT.Position=UDim2.new(0.02,(-5694+5694),0.38,(4662-4662))_cT.BackgroundColor3=Color3.fromRGB((5543-5523),(8976-8956),(5778-5754))_cT.BorderColor3=Color3.fromRGB((-8090+8345),(9167-9022),(9693-9513))_cT.BorderSizePixel=(-3030+3031)_cT.Active=true _cT.Draggable=true _cT.Parent=_cR local _cU=Instance.new(_eo(109))_cU.Size=UDim2.new((252-251),-(1389-1379),(4699-4699),(-7989+8011))_cU.Position=UDim2.new((-6527+6527),(-4226+4232),(-4897+4897),(-1095+1097))_cU.BackgroundTransparency=(8888-8887)_cU.Font=Enum.Font.GothamBold _cU.TextSize=(99-87)_cU.TextColor3=Color3.fromRGB((2398-2143),(3374-3229),(-1283+1463))_cU.TextXAlignment=Enum.TextXAlignment.Left _cU.Text=_eo(110)_cU.Parent=_cT local _cV={}for _cW=(-4879+4880),(-8310+8315)do local _cX=Instance.new(_eo(111))_cX.Size=UDim2.new((1944-1943),-(6644-6632),(-7734+7734),(-4097+4119))_cX.Position=UDim2.new((1269-1269),(7166-7160),(7779-7779),(-9692+9716)+(_cW-(-5308+5309))*(7985-7960))_cX.BackgroundColor3=Color3.fromRGB((-2060+2090),(4216-4186),(583-547))_cX.BorderColor3=Color3.fromRGB((7679-7627),(8942-8890),(-5197+5259))_cX.BorderSizePixel=(-8117+8118)_cX.Font=Enum.Font.GothamMedium _cX.TextSize=(-5084+5096)_cX.TextColor3=Color3.fromRGB((-5106+5341),(-5531+5766),(-6201+6441))_cX.Text=_eo(112)_cX.AutoButtonColor=true _cX.Parent=_cT _cV[_cW]=_cX end local _cY={}local function _cZ(_da)_cY=_da or{}if#_cY>(-9009+9009)then _cE.Text=_eo(113).._cY[(-4163+4164)].._eo(114)..#_cY[(211-210)].._eo(115)else _cE.Text=_eo(74)end for _db=(5678-5677),(842-837)do local _dc=_cY[_db]if _dc then _cV[_db].Text=string.format(_eo(116),_db,_dc,#_dc)_cV[_db].Visible=true else _cV[_db].Text=_eo(112)_cV[_db].Visible=false end end end local function _dd(_de,_df)if _z or _df~=_bc.turnToken then return false end if type(_de)~=_eo(20)or _de==""then return false end while _bc.iceUntil and _l:GetServerTimeNow()<_bc.iceUntil do if _z or _df~=_bc.turnToken or _bc.activeUserId~=_m.UserId then return false end task.wait(0.05)end local _dg,_dh=_bW()if not _dg then return false end _bc.lastTypedWord=_de local _di=_cs:get()if _di==_eo(51)then if _z or _df~=_bc.turnToken or _bc.activeUserId~=_m.UserId then return false end _dg.Text=_de task.wait(0.04)if _z or _df~=_bc.turnToken or _bc.activeUserId~=_m.UserId then return false end _bc.lastSubmittedWord=_de _ce(_dg,_dh)return true end local _dj=math.clamp(tonumber(_cu:get())or(3053-2938),(5964-5934),(-7307+7607))local _dk=(-5408+5468)/(_dj*(-2070+2075))local _dl=_cw:get()local _dm=_cx:get()local _dn=(5097-5097)if type(_bc.letters)==_eo(6)and type(_bc.letters[(-1220+1221)])==_eo(20)then _dn=#_bc.letters[(9026-9025)]end local _do=math.max((-7726+7727),_dn+(-3434+3435))local _dp=_de:sub((-2488+2489),_do-(4228-4227))if _dg.Text:lower()~=_dp then _dg.Text=_dp end local _dq=false for _dr=_do,#_de do if _z or _df~=_bc.turnToken or _bc.activeUserId~=_m.UserId or _bc.wordAccepted then return false end if _dm and not _dq and _dr>_do+(-802+803)and _dr<#_de and math.random()<0.08 then _dq=true local _ds=string.char(math.random((2873-2776),(-7624+7746)))if _ds~=_de:sub(_dr,_dr)then _dg.Text=_dp.._ds task.wait(_dk*(0.9+math.random()*0.6))if _z or _df~=_bc.turnToken or _bc.activeUserId~=_m.UserId then return false end _dg.Text=_dp task.wait(_dk*(0.8+math.random()*0.5))end end _dp=_de:sub((6684-6683),_dr)_dg.Text=_dp local _dt=_dk if _dl then _dt=_dk*(0.65+math.random()*0.75)end task.wait(_dt)end if _z or _df~=_bc.turnToken or _bc.activeUserId~=_m.UserId or _bc.wordAccepted then return false end task.wait(0.04+(_dl and math.random()*0.05 or(9029-9029)))_bc.lastSubmittedWord=_de _ce(_dg,_dh)return true end _cG=function(_du)if _z then return end if _bc.activeUserId~=_m.UserId or _bc.wordAccepted then return end if not _H.loaded then return end local _dv=_bc.turnToken local _dw=_bi(_bc.letters,_ct:get(),_cz:get(),_cA:get(),(3205-3197))_cZ(_dw)if#_dw==(-4501+4501)then return end local _dx=_dw[(9240-9239)]task.spawn(function()if not _du then local _dy=tonumber(_cv:get())or 0.35 if _cw:get()then _dy=_dy*(0.8+math.random()*0.4)end if _dy>(9260-9260)then task.wait(_dy)end end _dd(_dx,_dv)end)end for _dz=(8996-8995),(7220-7215)do _B(_cV[_dz].MouseButton1Click:Connect(function()local _dA=_cY[_dz]if _dA and _bc.activeUserId==_m.UserId and not _bc.wordAccepted then _bc.turnToken+=(3666-3665)local _dB=_bc.turnToken task.spawn(function()_dd(_dA,_dB)end)end end))end local _dC={q=(-3531+3541),x=(-8708+8718),z=(-2344+2354),j=(-4310+4319),v=(2189-2181),k=(1231-1224),y=(8202-8196),w=(-3673+3679)}local _dD={s=(-2685+2695),c=(3036-3027),p=(-4431+4440),a=(1207-1199),t=(1038-1030),b=(-8109+8116),m=(3861-3854),r=(-1095+1102),e=(1096-1090)}local function _dE(_dF,_dG)if type(_dF)~=_eo(6)or#_dF==(2334-2334)then return(-6210+6211)end if _dG==_eo(26)then return math.random((2252-2251),#_dF)end local _dH=(_dG==_eo(87))and _dC or _dD local _dI,_dJ=(-2612+2613),-(14-13)for _dK,_dL in ipairs(_dF)do local _dM=type(_dL)==_eo(20)and _dL:sub((-426+427),(-5090+5091)):lower()or""local _dN=_dH[_dM]or(4940-4939)if _dN>_dJ then _dJ=_dN _dI=_dK end end return _dI end local function _dO()local _dP=_l:FindFirstChild(_eo(117))local _dQ=_dP and _dP:FindFirstChild(_eo(118))if not _dQ then return nil end local _dR=tostring(_m.UserId)for _dS,_dT in ipairs(_dQ:GetChildren())do local _dU=_dT:GetAttribute(_eo(119))if type(_dU)==_eo(20)then for _dV in _dU:gmatch(_eo(120))do if _dV==_dR then return _dT.Name end end end end return nil end local function _dW(_dX)if _dX.u==_m.UserId then if _dX.t then _bc.tableId=_dX.t end return true end local _dY=_bc.tableId or _dO()if _dY then _bc.tableId=_dY if _dX.t and _dX.t~=_dY then return false end return true end return false end _B(_o.OnClientEvent:Connect(function(_dZ,_ea)if _z or type(_ea)~=_eo(6)then return end if not _dW(_ea)then return end if _dZ==_eo(121)then if _ea.t then _bc.tableId=_ea.t end _bc.turnToken+=(-9573+9574)_bc.activeUserId=_ea.u _bc.letters=_ea.letters _bc.deadline=_ea.deadline _bc.duration=_ea.duration _bc.tries=_ea.tries or(7371-7371)_bc.boostsUsed=_ea.boostsUsed or(6960-6960)_bc.wordAccepted=false _bc.choosing=false _bc.iceUntil=(_ea.u==_m.UserId)and _ea.iceUntil or nil local _eb=type(_ea.letters)==_eo(6)and table.concat(_ea.letters,_eo(122))or _eo(123)_cC.Text=_eo(124).._eb _cD.Text=(_ea.u==_m.UserId)and _eo(125)or _eo(126)if _ea.u==_m.UserId then local _ec=_bi(_ea.letters,_ct:get(),_cz:get(),_cA:get(),(9957-9949))_cZ(_ec)if _cr:get()then _cG(false)end else _cZ({})end elseif _dZ==_eo(127)or _dZ==_eo(128)then if type(_ea.word)==_eo(20)then _bc.usedWords[_be(_ea.word)]=true end if _ea.u==_m.UserId then _bc.wordAccepted=true _bc.turnToken+=(5920-5919)if _bc.lastSubmittedWord then _bc.usedWords[_be(_bc.lastSubmittedWord)]=true end end if type(_ea.letters)==_eo(6)then _bc.letters=_ea.letters end elseif _dZ==_eo(129)then if _ea.u==_m.UserId then if type(_ea.word)==_eo(20)and _ea.word~=""then _bc.sessionBlacklist[_be(_ea.word)]=true end if _bc.lastSubmittedWord then _bc.sessionBlacklist[_be(_bc.lastSubmittedWord)]=true end local _ed=(5750-5750)for _ee in pairs(_bc.sessionBlacklist)do _ed+=(7513-7512)end _cF.Text=_eo(130).._ed if _cr:get()and _cy:get()and(_ea.tries or(3678-3678))>(-9670+9670)then _bc.turnToken+=(8283-8282)_cG(false)end end elseif _dZ==_eo(131)then _bc.choosing=true _bc.activeUserId=_ea.u _cC.Text=_eo(132)_cD.Text=(_ea.u==_m.UserId)and _eo(133)or _eo(126)if _ea.u==_m.UserId and _cI:get()and type(_ea.options)==_eo(6)then local _ef=_dE(_ea.options,_cJ:get())task.delay(0.35+math.random()*0.25,function()if not _z and _bc.choosing then pcall(function()_p:InvokeServer(_eo(134),_ef)end)end end)end elseif _dZ==_eo(135)then _bc.choosing=false if type(_ea.letter)==_eo(20)then _bc.letters={_ea.letter}_cC.Text=_eo(124).._ea.letter end elseif _dZ==_eo(136)then if _ea.u==_m.UserId then _bc.turnToken+=(-4740+4741)end elseif _dZ==_eo(137)or _dZ==_eo(138)or _dZ==_eo(139)then _bd()_cC.Text=_eo(72)_cD.Text=_eo(73)_cZ({})end end))local _eg=(-9836+9836)_B(_i.Heartbeat:Connect(function()if _z then return end local _eh=_m:GetAttribute(_eo(140))~=nil local _ei=_cH:get()and _eh and(_bc.activeUserId==_m.UserId)and(#_cY>(-7584+7584))if _cR.Enabled~=_ei then _cR.Enabled=_ei end local _ej=_l:GetServerTimeNow()if _cK:get()and _eh and _bc.activeUserId==_m.UserId and not _bc.wordAccepted then if _bc.deadline and _bc.boostsUsed<_u then local _ek=_bc.deadline-_ej if _ek>(-135+135)and _ek<=(tonumber(_cL:get())or 2.5)and(os.clock()-_eg)>1.2 then _eg=os.clock()_bc.boostsUsed+=(5303-5302)task.spawn(function()pcall(function()_p:InvokeServer(_eo(141))end)end)end end end end))_B(_m.Idled:Connect(function()if not _z and _cM:get()then pcall(function()_k:CaptureController()_k:ClickButton2(Vector2.new())end)end end))_G.PawHubUnload=function()if _z then return end _z=true _bc.turnToken+=(-8318+8319)for _el,_em in ipairs(_A)do pcall(function()_em:Disconnect()end)end table.clear(_A)pcall(function()_cR:Destroy()end)pcall(function()_ch:destroy()end)if _G.PawHubUnload then _G.PawHubUnload=nil end end _P(function(_en)if _z then return end _cB.Text=string.format(_eo(142),_en)_ch:notify({title=_eo(80),description=string.format(_eo(143),_en),duration=(3241-3238),})end)
+if not game:IsLoaded() then
+	game.Loaded:Wait()
+end
+
+if type(_G.PawHubUnload) == "function" then
+	pcall(_G.PawHubUnload)
+end
+
+local UI_URL = "https://raw.githubusercontent.com/sheenmuedev/pawui/refs/heads/main/pawui.lua"
+local DICT_URL = "https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt"
+local DICT_CACHE_FILE = "pawhub_wordbattle_words.txt"
+
+local UI
+do
+	local ok, result = pcall(function()
+		return loadstring(game:HttpGet(UI_URL .. "?t=" .. os.time()))()
+	end)
+	if not ok or type(result) ~= "table" then
+		warn("[PawHub WordBattle] Failed to load pawui.lua: " .. tostring(result))
+		return
+	end
+	UI = result
+end
+
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local UserInputService = game:GetService("UserInputService")
+local VirtualUser = game:GetService("VirtualUser")
+local Workspace = game:GetService("Workspace")
+
+local LocalPlayer = Players.LocalPlayer
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+local GameRemote = Remotes:WaitForChild("Game")
+local RequestRemote = Remotes:WaitForChild("Request")
+
+local Config = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Config"))
+local English = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("English"))
+
+local MIN_GAME_LETTERS = (Config.Game and Config.Game.MinLetters) or 2
+local MAX_GAME_LETTERS = (Config.Game and Config.Game.MaxLetters) or 45
+local TIME_BOOST_LIMIT = (Config.Game and Config.Game.TimeBoostLimitPerTurn) or 2
+
+local EXTRA_BLOCKED = {}
+if type(Config.ExtraBlockedWords) == "table" then
+	for _, w in ipairs(Config.ExtraBlockedWords) do
+		if type(w) == "string" then
+			EXTRA_BLOCKED[w:lower()] = true
+		end
+	end
+end
+
+-- Hard/rare ending letters that make chaining difficult for opponents
+local HARD_END_SCORE = {
+	q = 10, x = 9, z = 9, j = 8, v = 6, k = 5, w = 4, y = 4,
+	b = 3, f = 3, g = 3, p = 3, u = 3,
+}
+
+local UNLOADED = false
+local connections = {}
+
+local function trackConn(conn)
+	if conn then
+		table.insert(connections, conn)
+	end
+	return conn
+end
+
+local function keepOnTop(uiObj)
+	if not uiObj or not uiObj.screen then return end
+	uiObj.screen.DisplayOrder = 2147483647
+	uiObj.screen.IgnoreGuiInset = true
+	pcall(function()
+		local target = (type(gethui) == "function" and gethui()) or game:GetService("CoreGui")
+		if target then
+			uiObj.screen.Parent = target
+		end
+	end)
+end
+
+-- ============================================================================
+-- Dictionary Engine (1/2/3-char prefix + length buckets for O(1) lookup)
+-- ============================================================================
+local Dict = {
+	loaded = false,
+	loading = false,
+	wordCount = 0,
+	by1 = {},
+	by2 = {},
+	by3 = {},
+}
+
+local function addToBucket(root, key, len, word)
+	local byLen = root[key]
+	if not byLen then
+		byLen = {}
+		root[key] = byLen
+	end
+	local list = byLen[len]
+	if not list then
+		list = {}
+		byLen[len] = list
+	end
+	list[#list + 1] = word
+end
+
+local function loadDictionaryAsync(onReady)
+	if Dict.loaded or Dict.loading then return end
+	Dict.loading = true
+
+	task.spawn(function()
+		local raw = nil
+		if type(isfile) == "function" and type(readfile) == "function" and isfile(DICT_CACHE_FILE) then
+			local ok, data = pcall(readfile, DICT_CACHE_FILE)
+			if ok and type(data) == "string" and #data > 100000 then
+				raw = data
+			end
+		end
+
+		if not raw then
+			local ok, data = pcall(function()
+				return game:HttpGet(DICT_URL)
+			end)
+			if ok and type(data) == "string" and #data > 100000 then
+				raw = data
+				if type(writefile) == "function" then
+					pcall(writefile, DICT_CACHE_FILE, raw)
+				end
+			end
+		end
+
+		if UNLOADED or not raw then
+			Dict.loading = false
+			return
+		end
+
+		local b1, b2, b3 = {}, {}, {}
+		local count = 0
+
+		for word in raw:gmatch("[^\r\n]+") do
+			local len = #word
+			if len >= MIN_GAME_LETTERS and len <= MAX_GAME_LETTERS and not EXTRA_BLOCKED[word] then
+				addToBucket(b1, word:sub(1, 1), len, word)
+				addToBucket(b2, word:sub(1, 2), len, word)
+				if len >= 3 then
+					addToBucket(b3, word:sub(1, 3), len, word)
+				end
+
+				count += 1
+				if count % 30000 == 0 then
+					task.wait()
+					if UNLOADED then
+						Dict.loading = false
+						return
+					end
+				end
+			end
+		end
+
+		Dict.by1 = b1
+		Dict.by2 = b2
+		Dict.by3 = b3
+		Dict.wordCount = count
+		Dict.loaded = true
+		Dict.loading = false
+		if onReady then
+			pcall(onReady, count)
+		end
+	end)
+end
+
+-- ============================================================================
+-- Match State Tracking
+-- ============================================================================
+local MatchState = {
+	tableId = nil,
+	activeUserId = nil,
+	letters = nil,
+	deadline = nil,
+	duration = nil,
+	tries = 0,
+	boostsUsed = 0,
+	iceUntil = nil,
+	wordAccepted = false,
+	choosing = false,
+	usedWords = {},
+	sessionBlacklist = {},
+	turnToken = 0,
+	lastTypedWord = nil,
+	lastSubmittedWord = nil,
+}
+
+local function resetMatchTracking()
+	MatchState.turnToken += 1
+	MatchState.activeUserId = nil
+	MatchState.letters = nil
+	MatchState.deadline = nil
+	MatchState.iceUntil = nil
+	MatchState.wordAccepted = false
+	MatchState.choosing = false
+	table.clear(MatchState.usedWords)
+end
+
+local function normalizeWord(word)
+	if type(word) ~= "string" then return "" end
+	local ok, norm = pcall(English.fromLatin, word)
+	if ok and type(norm) == "string" then
+		return norm:lower()
+	end
+	return word:lower()
+end
+
+local function getTopCandidates(letters, strategy, minLen, maxLen, limit)
+	if not Dict.loaded or type(letters) ~= "table" or #letters == 0 then
+		return {}
+	end
+
+	limit = limit or 8
+	minLen = math.max(MIN_GAME_LETTERS, minLen or 2)
+	maxLen = math.min(MAX_GAME_LETTERS, maxLen or 20)
+	if maxLen < minLen then maxLen = minLen end
+
+	-- Build ordered list of lengths to check based on strategy
+	local lenOrder = {}
+	if strategy == "Shortest" then
+		for l = minLen, maxLen do lenOrder[#lenOrder + 1] = l end
+	elseif strategy == "Longest" then
+		for l = maxLen, minLen, -1 do lenOrder[#lenOrder + 1] = l end
+	elseif strategy == "Balanced" then
+		local center = math.clamp(5, minLen, maxLen)
+		lenOrder[#lenOrder + 1] = center
+		for d = 1, (maxLen - minLen) do
+			if center + d <= maxLen then lenOrder[#lenOrder + 1] = center + d end
+			if center - d >= minLen then lenOrder[#lenOrder + 1] = center - d end
+		end
+	else
+		for l = minLen, maxLen do lenOrder[#lenOrder + 1] = l end
+		if strategy == "Random" then
+			for i = #lenOrder, 2, -1 do
+				local j = math.random(1, i)
+				lenOrder[i], lenOrder[j] = lenOrder[j], lenOrder[i]
+			end
+		end
+	end
+
+	local pool = {}
+	local seen = {}
+	local targetPoolSize = (strategy == "Hard Ending (Trap)") and 180 or (strategy == "Random" and 60 or limit)
+
+	for _, rawPrefix in ipairs(letters) do
+		if type(rawPrefix) == "string" and rawPrefix ~= "" then
+			local prefix = normalizeWord(rawPrefix)
+			local pLen = #prefix
+			local byLen
+			if pLen >= 3 then
+				byLen = Dict.by3[prefix:sub(1, 3)]
+			elseif pLen == 2 then
+				byLen = Dict.by2[prefix]
+			elseif pLen == 1 then
+				byLen = Dict.by1[prefix]
+			end
+
+			if byLen then
+				for _, l in ipairs(lenOrder) do
+					if l > pLen then
+						local bucket = byLen[l]
+						if bucket and #bucket > 0 then
+							local n = #bucket
+							-- Start at a random offset within this length bucket for variety, or scan all if pLen > 3
+							local startIdx = (pLen <= 3 and strategy ~= "Hard Ending (Trap)") and math.random(1, n) or 1
+							local checked = 0
+							local maxCheck = (pLen > 3 or strategy == "Hard Ending (Trap)") and n or math.min(n, 40)
+							for offset = 0, maxCheck - 1 do
+								local idx = ((startIdx - 1 + offset) % n) + 1
+								local w = bucket[idx]
+								if (pLen <= 3 or w:sub(1, pLen) == prefix) then
+									if not MatchState.usedWords[w] and not MatchState.sessionBlacklist[w] and not seen[w] then
+										seen[w] = true
+										pool[#pool + 1] = w
+										if #pool >= targetPoolSize then
+											break
+										end
+									end
+								end
+								checked += 1
+							end
+						end
+					end
+					if #pool >= targetPoolSize then break end
+				end
+			end
+		end
+		if #pool >= targetPoolSize then break end
+	end
+
+	if #pool == 0 then
+		return {}
+	end
+
+	if strategy == "Hard Ending (Trap)" then
+		table.sort(pool, function(a, b)
+			local sa = HARD_END_SCORE[a:sub(-1)] or 0
+			local sb = HARD_END_SCORE[b:sub(-1)] or 0
+			if sa ~= sb then return sa > sb end
+			if #a ~= #b then return #a < #b end
+			return a < b
+		end)
+	elseif strategy == "Random" then
+		for i = #pool, 2, -1 do
+			local j = math.random(1, i)
+			pool[i], pool[j] = pool[j], pool[i]
+		end
+	end
+
+	local result = {}
+	for i = 1, math.min(limit, #pool) do
+		result[i] = pool[i]
+	end
+	return result
+end
+
+-- ============================================================================
+-- MatchHUD Input Helpers
+-- ============================================================================
+local function getMatchInput()
+	local pg = LocalPlayer:FindFirstChild("PlayerGui")
+	if not pg then return nil, nil end
+	local mh = pg:FindFirstChild("MatchHUD")
+	if not mh then return nil, nil end
+	local inputFolder = mh:FindFirstChild("Input")
+	if not inputFolder then return nil, nil end
+	local boxBack = inputFolder:FindFirstChild("BoxBack")
+	local textBox = boxBack and boxBack:FindFirstChild("Word")
+	local sendFolder = inputFolder:FindFirstChild("Send")
+	local sendBtn = sendFolder and sendFolder:FindFirstChild("Button")
+	return textBox, sendBtn
+end
+
+local function submitCurrentWord(textBox, sendBtn)
+	if sendBtn and type(firesignal) == "function" then
+		firesignal(sendBtn.Activated)
+		return true
+	end
+	if textBox and type(firesignal) == "function" then
+		firesignal(textBox.FocusLost, true)
+		return true
+	end
+	return false
+end
+
+-- ============================================================================
+-- UI Setup (pawui.lua)
+-- ============================================================================
+local window = UI.new({
+	name = "Paw.Hub - Word Battle",
+	watermark = "Paw.Hub | Word Battle",
+	key = Enum.KeyCode.Delete,
+	accent = Color3.fromRGB(255, 145, 180),
+	textsize = 13,
+})
+keepOnTop(window)
+window.outline.Size = UDim2.new(0, 520, 0, 410)
+
+local pageTyper = window:page({ name = "Auto Typer" })
+local pageMatch = window:page({ name = "Match & World" })
+local pageSettings = window:page({ name = "Settings" })
+
+local secTyper = pageTyper:section({ name = "Typer", side = "left", size = 340 })
+local secFilter = pageTyper:section({ name = "Filter & Status", side = "right", size = 340 })
+
+local secAssist = pageMatch:section({ name = "Match Assist", side = "left", size = 340 })
+local secUtility = pageMatch:section({ name = "Utility", side = "right", size = 340 })
+
+local secConfig = pageSettings:section({ name = "Config", side = "left", size = 280 })
+local secTheme = pageSettings:section({ name = "Menu", side = "right", size = 280 })
+
+-- Controls: Auto Typer
+local fAutoType = secTyper:toggle({ name = "Enable Auto Typer", def = false, pointer = "auto_type" })
+local fTypeMode = secTyper:dropdown({
+	name = "Typing Mode",
+	options = { "Humanized", "Instant" },
+	def = "Humanized",
+	pointer = "type_mode",
+})
+local fStrategy = secTyper:dropdown({
+	name = "Word Strategy",
+	options = { "Balanced", "Shortest", "Longest", "Hard Ending (Trap)", "Random" },
+	def = "Balanced",
+	pointer = "word_strategy",
+})
+local fWpm = secTyper:slider({
+	name = "Typing Speed",
+	min = 40,
+	max = 260,
+	def = 115,
+	measurement = " WPM",
+	pointer = "wpm",
+})
+local fThinkDelay = secTyper:slider({
+	name = "Think Delay",
+	min = 0.05,
+	max = 2.0,
+	def = 0.35,
+	rounding = false,
+	measurement = "s",
+	pointer = "think_delay",
+})
+local fHumanJitter = secTyper:toggle({ name = "Humanized Keystroke Jitter", def = true, pointer = "human_jitter" })
+local fTypoSim = secTyper:toggle({ name = "Occasional Typo + Fix", def = false, pointer = "typo_sim" })
+local fAutoRetry = secTyper:toggle({ name = "Auto Retry on Strike", def = true, pointer = "auto_retry" })
+
+-- Controls: Filter & Status
+local fMinLen = secFilter:slider({ name = "Min Word Length", min = 2, max = 15, def = 3, pointer = "min_len" })
+local fMaxLen = secFilter:slider({ name = "Max Word Length", min = 3, max = 25, def = 12, pointer = "max_len" })
+
+local lblDict = window:label(secFilter:row(16), "Dictionary: Loading...")
+local lblPrompt = window:label(secFilter:row(16), "Prompt: Idle")
+local lblTurn = window:label(secFilter:row(16), "Turn: None")
+local lblBest = window:label(secFilter:row(16), "Top Match: -")
+local lblBlacklist = window:label(secFilter:row(16), "Session Blacklist: 0")
+
+-- Forward declaration for manual trigger
+local runAutoTypeForCurrentTurn
+
+secTyper:keybind({
+	name = "Manual Type Key",
+	def = Enum.KeyCode.F1,
+	pointer = "manual_type_key",
+	onpress = function()
+		if runAutoTypeForCurrentTurn then
+			runAutoTypeForCurrentTurn(true)
+		end
+	end,
+})
+
+secFilter:button({
+	name = "Type Best Word Now",
+	callback = function()
+		if runAutoTypeForCurrentTurn then
+			runAutoTypeForCurrentTurn(true)
+		end
+	end,
+})
+
+secFilter:button({
+	name = "Clear Session Blacklist",
+	callback = function()
+		table.clear(MatchState.sessionBlacklist)
+		lblBlacklist.Text = "Session Blacklist: 0"
+		window:notify({ title = "Word Battle", description = "Cleared session word blacklist.", duration = 2.5 })
+	end,
+})
+
+-- Controls: Match Assist
+local fSuggester = secAssist:toggle({ name = "Word Suggester Overlay", def = true, pointer = "suggester_overlay" })
+local fAutoChoose = secAssist:toggle({ name = "Auto Choose Letter", def = false, pointer = "auto_choose" })
+local fChooseStrat = secAssist:dropdown({
+	name = "Choose Letter Strategy",
+	options = { "Hardest", "Easiest", "Random" },
+	def = "Hardest",
+	pointer = "choose_strategy",
+})
+local fAutoBoost = secAssist:toggle({ name = "Auto Time Boost", def = false, pointer = "auto_boost" })
+local fBoostThresh = secAssist:slider({
+	name = "Boost Below Time",
+	min = 1.0,
+	max = 6.0,
+	def = 2.5,
+	rounding = false,
+	measurement = "s",
+	pointer = "boost_threshold",
+})
+
+-- Controls: Utility
+local fAntiAfk = secUtility:toggle({ name = "Anti-AFK", def = true, pointer = "anti_afk" })
+
+secUtility:button({
+	name = "Copy PlaceId",
+	callback = function()
+		if type(setclipboard) == "function" then
+			setclipboard(tostring(game.PlaceId))
+			window:notify({ title = "Paw.Hub", description = "Copied PlaceId: " .. tostring(game.PlaceId), duration = 2.5 })
+		end
+	end,
+})
+
+secUtility:button({
+	name = "Unload Script",
+	callback = function()
+		if type(_G.PawHubUnload) == "function" then
+			_G.PawHubUnload()
+		end
+	end,
+})
+
+-- Controls: Settings
+secConfig:configloader()
+secTheme:colorpicker({
+	name = "Accent Color",
+	def = Color3.fromRGB(255, 145, 180),
+	pointer = "accent_color",
+	callback = function(c)
+		window:settheme(c)
+	end,
+})
+secTheme:keybind({
+	name = "Menu Toggle Key",
+	def = Enum.KeyCode.Delete,
+	pointer = "menu_key",
+	callback = function(keyName)
+		local kc = Enum.KeyCode[keyName]
+		if kc then
+			window:setkey(kc)
+		end
+	end,
+})
+secTheme:toggle({
+	name = "Show Watermark",
+	def = true,
+	pointer = "show_watermark",
+	callback = function(v)
+		if window.watermarkObj and window.watermarkObj.toggle then
+			window.watermarkObj:toggle(v)
+		end
+	end,
+})
+
+-- ============================================================================
+-- Compact Word Suggester Overlay (separate lightweight ScreenGui)
+-- ============================================================================
+local sugGui = Instance.new("ScreenGui")
+sugGui.Name = "PawHubWordSuggester"
+sugGui.ResetOnSpawn = false
+sugGui.DisplayOrder = 2147483646
+sugGui.IgnoreGuiInset = true
+sugGui.Enabled = false
+pcall(function()
+	local target = (type(gethui) == "function" and gethui()) or game:GetService("CoreGui")
+	if target then
+		sugGui.Parent = target
+	else
+		sugGui.Parent = LocalPlayer:WaitForChild("PlayerGui")
+	end
+end)
+
+local sugFrame = Instance.new("Frame")
+sugFrame.Size = UDim2.new(0, 210, 0, 154)
+sugFrame.Position = UDim2.new(0.02, 0, 0.38, 0)
+sugFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
+sugFrame.BorderColor3 = Color3.fromRGB(255, 145, 180)
+sugFrame.BorderSizePixel = 1
+sugFrame.Active = true
+sugFrame.Draggable = true
+sugFrame.Parent = sugGui
+
+local sugTitle = Instance.new("TextLabel")
+sugTitle.Size = UDim2.new(1, -10, 0, 22)
+sugTitle.Position = UDim2.new(0, 6, 0, 2)
+sugTitle.BackgroundTransparency = 1
+sugTitle.Font = Enum.Font.GothamBold
+sugTitle.TextSize = 12
+sugTitle.TextColor3 = Color3.fromRGB(255, 145, 180)
+sugTitle.TextXAlignment = Enum.TextXAlignment.Left
+sugTitle.Text = "Word Suggester"
+sugTitle.Parent = sugFrame
+
+local sugButtons = {}
+for i = 1, 5 do
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, -12, 0, 22)
+	btn.Position = UDim2.new(0, 6, 0, 24 + (i - 1) * 25)
+	btn.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+	btn.BorderColor3 = Color3.fromRGB(52, 52, 62)
+	btn.BorderSizePixel = 1
+	btn.Font = Enum.Font.GothamMedium
+	btn.TextSize = 12
+	btn.TextColor3 = Color3.fromRGB(235, 235, 240)
+	btn.Text = "-"
+	btn.AutoButtonColor = true
+	btn.Parent = sugFrame
+	sugButtons[i] = btn
+end
+
+local currentSuggestions = {}
+
+local function refreshSuggester(candidates)
+	currentSuggestions = candidates or {}
+	if #currentSuggestions > 0 then
+		lblBest.Text = "Top Match: " .. currentSuggestions[1] .. " (" .. #currentSuggestions[1] .. ")"
+	else
+		lblBest.Text = "Top Match: -"
+	end
+
+	for i = 1, 5 do
+		local w = currentSuggestions[i]
+		if w then
+			sugButtons[i].Text = string.format("%d. %s  [%d]", i, w, #w)
+			sugButtons[i].Visible = true
+		else
+			sugButtons[i].Text = "-"
+			sugButtons[i].Visible = false
+		end
+	end
+end
+
+-- ============================================================================
+-- Core Auto-Typer Execution
+-- ============================================================================
+local function typeAndSubmitWord(word, token)
+	if UNLOADED or token ~= MatchState.turnToken then return false end
+	if type(word) ~= "string" or word == "" then return false end
+
+	-- Wait out ice lock if frozen
+	while MatchState.iceUntil and Workspace:GetServerTimeNow() < MatchState.iceUntil do
+		if UNLOADED or token ~= MatchState.turnToken or MatchState.activeUserId ~= LocalPlayer.UserId then
+			return false
+		end
+		task.wait(0.05)
+	end
+
+	local textBox, sendBtn = getMatchInput()
+	if not textBox then return false end
+
+	MatchState.lastTypedWord = word
+	local mode = fTypeMode:get()
+
+	if mode == "Instant" then
+		if UNLOADED or token ~= MatchState.turnToken or MatchState.activeUserId ~= LocalPlayer.UserId then
+			return false
+		end
+		textBox.Text = word
+		task.wait(0.04)
+		if UNLOADED or token ~= MatchState.turnToken or MatchState.activeUserId ~= LocalPlayer.UserId then
+			return false
+		end
+		MatchState.lastSubmittedWord = word
+		submitCurrentWord(textBox, sendBtn)
+		return true
+	end
+
+	-- Humanized typing
+	local wpm = math.clamp(tonumber(fWpm:get()) or 115, 30, 300)
+	local baseCharDelay = 60 / (wpm * 5) -- 5 chars per word average
+	local useJitter = fHumanJitter:get()
+	local useTypo = fTypoSim:get()
+
+	local prefixLen = 0
+	if type(MatchState.letters) == "table" and type(MatchState.letters[1]) == "string" then
+		prefixLen = #MatchState.letters[1]
+	end
+	local startIdx = math.max(1, prefixLen + 1)
+
+	-- Keep existing prefix if already populated in box
+	local typed = word:sub(1, startIdx - 1)
+	if textBox.Text:lower() ~= typed then
+		textBox.Text = typed
+	end
+
+	local didTypo = false
+	for i = startIdx, #word do
+		if UNLOADED or token ~= MatchState.turnToken or MatchState.activeUserId ~= LocalPlayer.UserId or MatchState.wordAccepted then
+			return false
+		end
+
+		-- Optional realistic typo + backspace once per word on longer words
+		if useTypo and not didTypo and i > startIdx + 1 and i < #word and math.random() < 0.08 then
+			didTypo = true
+			local wrongChar = string.char(math.random(97, 122))
+			if wrongChar ~= word:sub(i, i) then
+				textBox.Text = typed .. wrongChar
+				task.wait(baseCharDelay * (0.9 + math.random() * 0.6))
+				if UNLOADED or token ~= MatchState.turnToken or MatchState.activeUserId ~= LocalPlayer.UserId then
+					return false
+				end
+				textBox.Text = typed
+				task.wait(baseCharDelay * (0.8 + math.random() * 0.5))
+			end
+		end
+
+		typed = word:sub(1, i)
+		textBox.Text = typed
+
+		local delay = baseCharDelay
+		if useJitter then
+			delay = baseCharDelay * (0.65 + math.random() * 0.75)
+		end
+		task.wait(delay)
+	end
+
+	if UNLOADED or token ~= MatchState.turnToken or MatchState.activeUserId ~= LocalPlayer.UserId or MatchState.wordAccepted then
+		return false
+	end
+
+	task.wait(0.04 + (useJitter and math.random() * 0.05 or 0))
+	MatchState.lastSubmittedWord = word
+	submitCurrentWord(textBox, sendBtn)
+	return true
+end
+
+runAutoTypeForCurrentTurn = function(forceImmediate)
+	if UNLOADED then return end
+	if MatchState.activeUserId ~= LocalPlayer.UserId or MatchState.wordAccepted then
+		return
+	end
+	if not Dict.loaded then
+		return
+	end
+
+	local token = MatchState.turnToken
+	local candidates = getTopCandidates(
+		MatchState.letters,
+		fStrategy:get(),
+		fMinLen:get(),
+		fMaxLen:get(),
+		8
+	)
+	refreshSuggester(candidates)
+
+	if #candidates == 0 then
+		return
+	end
+
+	local chosen = candidates[1]
+	task.spawn(function()
+		if not forceImmediate then
+			local think = tonumber(fThinkDelay:get()) or 0.35
+			if fHumanJitter:get() then
+				think = think * (0.8 + math.random() * 0.4)
+			end
+			if think > 0 then
+				task.wait(think)
+			end
+		end
+		typeAndSubmitWord(chosen, token)
+	end)
+end
+
+for i = 1, 5 do
+	trackConn(sugButtons[i].MouseButton1Click:Connect(function()
+		local w = currentSuggestions[i]
+		if w and MatchState.activeUserId == LocalPlayer.UserId and not MatchState.wordAccepted then
+			MatchState.turnToken += 1
+			local token = MatchState.turnToken
+			task.spawn(function()
+				typeAndSubmitWord(w, token)
+			end)
+		end
+	end))
+end
+
+-- ============================================================================
+-- Remote Event Listeners
+-- ============================================================================
+local CHOOSE_HARD_RANK = { q = 10, x = 10, z = 10, j = 9, v = 8, k = 7, y = 6, w = 6 }
+local CHOOSE_EASY_RANK = { s = 10, c = 9, p = 9, a = 8, t = 8, b = 7, m = 7, r = 7, e = 6 }
+
+local function pickBestChoiceIndex(options, strategy)
+	if type(options) ~= "table" or #options == 0 then return 1 end
+	if strategy == "Random" then
+		return math.random(1, #options)
+	end
+	local ranks = (strategy == "Hardest") and CHOOSE_HARD_RANK or CHOOSE_EASY_RANK
+	local bestIdx, bestScore = 1, -1
+	for i, opt in ipairs(options) do
+		local c = type(opt) == "string" and opt:sub(1, 1):lower() or ""
+		local sc = ranks[c] or 1
+		if sc > bestScore then
+			bestScore = sc
+			bestIdx = i
+		end
+	end
+	return bestIdx
+end
+
+local function findSeatedTableId()
+	local map = Workspace:FindFirstChild("Map")
+	local tables = map and map:FindFirstChild("Tables")
+	if not tables then return nil end
+	local uidStr = tostring(LocalPlayer.UserId)
+	for _, tbl in ipairs(tables:GetChildren()) do
+		local occ = tbl:GetAttribute("Occupants")
+		if type(occ) == "string" then
+			for idStr in occ:gmatch("[^,]+") do
+				if idStr == uidStr then
+					return tbl.Name
+				end
+			end
+		end
+	end
+	return nil
+end
+
+local function isMyTableEvent(data)
+	if data.u == LocalPlayer.UserId then
+		if data.t then
+			MatchState.tableId = data.t
+		end
+		return true
+	end
+	local myTable = MatchState.tableId or findSeatedTableId()
+	if myTable then
+		MatchState.tableId = myTable
+		if data.t and data.t ~= myTable then
+			return false
+		end
+		return true
+	end
+	return false
+end
+
+trackConn(GameRemote.OnClientEvent:Connect(function(eventName, data)
+	if UNLOADED or type(data) ~= "table" then return end
+	if not isMyTableEvent(data) then return end
+
+	if eventName == "TurnStart" then
+		if data.t then
+			MatchState.tableId = data.t
+		end
+		MatchState.turnToken += 1
+		MatchState.activeUserId = data.u
+		MatchState.letters = data.letters
+		MatchState.deadline = data.deadline
+		MatchState.duration = data.duration
+		MatchState.tries = data.tries or 0
+		MatchState.boostsUsed = data.boostsUsed or 0
+		MatchState.wordAccepted = false
+		MatchState.choosing = false
+		MatchState.iceUntil = (data.u == LocalPlayer.UserId) and data.iceUntil or nil
+
+		local letterStr = type(data.letters) == "table" and table.concat(data.letters, "/") or "?"
+		lblPrompt.Text = "Prompt: " .. letterStr
+		lblTurn.Text = (data.u == LocalPlayer.UserId) and "Turn: YOURS" or "Turn: Opponent"
+
+		if data.u == LocalPlayer.UserId then
+			local candidates = getTopCandidates(data.letters, fStrategy:get(), fMinLen:get(), fMaxLen:get(), 8)
+			refreshSuggester(candidates)
+			if fAutoType:get() then
+				runAutoTypeForCurrentTurn(false)
+			end
+		else
+			refreshSuggester({})
+		end
+
+	elseif eventName == "WordOk" or eventName == "WordAccepted" then
+		if type(data.word) == "string" then
+			MatchState.usedWords[normalizeWord(data.word)] = true
+		end
+		if data.u == LocalPlayer.UserId then
+			MatchState.wordAccepted = true
+			MatchState.turnToken += 1
+			if MatchState.lastSubmittedWord then
+				MatchState.usedWords[normalizeWord(MatchState.lastSubmittedWord)] = true
+			end
+		end
+		if type(data.letters) == "table" then
+			MatchState.letters = data.letters
+		end
+
+	elseif eventName == "Strike" then
+		if data.u == LocalPlayer.UserId then
+			if type(data.word) == "string" and data.word ~= "" then
+				MatchState.sessionBlacklist[normalizeWord(data.word)] = true
+			end
+			if MatchState.lastSubmittedWord then
+				MatchState.sessionBlacklist[normalizeWord(MatchState.lastSubmittedWord)] = true
+			end
+			local blCount = 0
+			for _ in pairs(MatchState.sessionBlacklist) do blCount += 1 end
+			lblBlacklist.Text = "Session Blacklist: " .. blCount
+
+			if fAutoType:get() and fAutoRetry:get() and (data.tries or 0) > 0 then
+				MatchState.turnToken += 1
+				runAutoTypeForCurrentTurn(false)
+			end
+		end
+
+	elseif eventName == "ChooseStart" then
+		MatchState.choosing = true
+		MatchState.activeUserId = data.u
+		lblPrompt.Text = "Prompt: Choosing letter"
+		lblTurn.Text = (data.u == LocalPlayer.UserId) and "Turn: CHOOSE" or "Turn: Opponent"
+		if data.u == LocalPlayer.UserId and fAutoChoose:get() and type(data.options) == "table" then
+			local idx = pickBestChoiceIndex(data.options, fChooseStrat:get())
+			task.delay(0.35 + math.random() * 0.25, function()
+				if not UNLOADED and MatchState.choosing then
+					pcall(function()
+						RequestRemote:InvokeServer("ChooseLetter", idx)
+					end)
+				end
+			end)
+		end
+
+	elseif eventName == "LetterChosen" then
+		MatchState.choosing = false
+		if type(data.letter) == "string" then
+			MatchState.letters = { data.letter }
+			lblPrompt.Text = "Prompt: " .. data.letter
+		end
+
+	elseif eventName == "TimeUp" then
+		if data.u == LocalPlayer.UserId then
+			MatchState.turnToken += 1
+		end
+
+	elseif eventName == "MatchEnd" or eventName == "MatchExit" or eventName == "RewardRoll" then
+		resetMatchTracking()
+		lblPrompt.Text = "Prompt: Idle"
+		lblTurn.Text = "Turn: None"
+		refreshSuggester({})
+	end
+end))
+
+-- ============================================================================
+-- Background Loops (Overlay, Auto TimeBoost, Anti-AFK)
+-- ============================================================================
+local lastBoostAttempt = 0
+
+trackConn(RunService.Heartbeat:Connect(function()
+	if UNLOADED then return end
+
+	local inMatch = LocalPlayer:GetAttribute("InMatch") ~= nil
+	local showSug = fSuggester:get() and inMatch and (MatchState.activeUserId == LocalPlayer.UserId) and (#currentSuggestions > 0)
+	if sugGui.Enabled ~= showSug then
+		sugGui.Enabled = showSug
+	end
+
+	local now = Workspace:GetServerTimeNow()
+	if fAutoBoost:get() and inMatch and MatchState.activeUserId == LocalPlayer.UserId and not MatchState.wordAccepted then
+		if MatchState.deadline and MatchState.boostsUsed < TIME_BOOST_LIMIT then
+			local rem = MatchState.deadline - now
+			if rem > 0 and rem <= (tonumber(fBoostThresh:get()) or 2.5) and (os.clock() - lastBoostAttempt) > 1.2 then
+				lastBoostAttempt = os.clock()
+				MatchState.boostsUsed += 1
+				task.spawn(function()
+					pcall(function()
+						RequestRemote:InvokeServer("TimeBoost")
+					end)
+				end)
+			end
+		end
+	end
+end))
+
+trackConn(LocalPlayer.Idled:Connect(function()
+	if not UNLOADED and fAntiAfk:get() then
+		pcall(function()
+			VirtualUser:CaptureController()
+			VirtualUser:ClickButton2(Vector2.new())
+		end)
+	end
+end))
+
+-- ============================================================================
+-- Unload Hook & Startup
+-- ============================================================================
+_G.PawHubUnload = function()
+	if UNLOADED then return end
+	UNLOADED = true
+	MatchState.turnToken += 1
+	for _, conn in ipairs(connections) do
+		pcall(function() conn:Disconnect() end)
+	end
+	table.clear(connections)
+	pcall(function() sugGui:Destroy() end)
+	pcall(function() window:destroy() end)
+	if _G.PawHubUnload then
+		_G.PawHubUnload = nil
+	end
+end
+
+loadDictionaryAsync(function(count)
+	if UNLOADED then return end
+	lblDict.Text = string.format("Dictionary: %d words", count)
+	window:notify({
+		title = "Word Battle",
+		description = string.format("Loaded %d English words.", count),
+		duration = 3,
+	})
+end)
