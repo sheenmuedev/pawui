@@ -42,59 +42,28 @@ do
 	local function showKeyDeniedPopup(reason)
 		warn("[PawHub WordBattle] Access denied: " .. tostring(reason))
 		pcall(function()
-			local sg = Instance.new("ScreenGui")
-			sg.Name = "PawHubKeyDenied"
-			sg.ResetOnSpawn = false
-			sg.DisplayOrder = 2147483647
-			sg.IgnoreGuiInset = true
-			local target = (type(gethui) == "function" and gethui()) or game:GetService("CoreGui")
-			sg.Parent = target
-
-			local card = Instance.new("Frame")
-			card.Size = UDim2.new(0, 300, 0, 86)
-			card.Position = UDim2.new(0.5, -150, 0.08, 0)
-			card.BackgroundColor3 = Color3.fromRGB(20, 20, 24)
-			card.BorderColor3 = Color3.fromRGB(255, 145, 180)
-			card.BorderSizePixel = 1
-			card.Parent = sg
-
-			local title = Instance.new("TextLabel")
-			title.Size = UDim2.new(1, -20, 0, 24)
-			title.Position = UDim2.new(0, 10, 0, 6)
-			title.BackgroundTransparency = 1
-			title.Font = Enum.Font.GothamBold
-			title.TextSize = 14
-			title.TextColor3 = Color3.fromRGB(255, 145, 180)
-			title.TextXAlignment = Enum.TextXAlignment.Left
-			title.Text = "Paw.Hub - Key Required"
-			title.Parent = card
-
-			local msg = Instance.new("TextLabel")
-			msg.Size = UDim2.new(1, -20, 0, 44)
-			msg.Position = UDim2.new(0, 10, 0, 32)
-			msg.BackgroundTransparency = 1
-			msg.Font = Enum.Font.Gotham
-			msg.TextSize = 12
-			msg.TextWrapped = true
-			msg.TextColor3 = Color3.fromRGB(235, 235, 240)
-			msg.TextXAlignment = Enum.TextXAlignment.Left
-			msg.TextYAlignment = Enum.TextYAlignment.Top
-			msg.Text = tostring(reason)
-			msg.Parent = card
-
-			local closeBtn = Instance.new("TextButton")
-			closeBtn.Size = UDim2.new(1, 0, 1, 0)
-			closeBtn.BackgroundTransparency = 1
-			closeBtn.Text = ""
-			closeBtn.Parent = card
-			closeBtn.MouseButton1Click:Connect(function()
-				sg:Destroy()
+			local UILib = loadstring(game:HttpGet("https://raw.githubusercontent.com/sheenmuedev/pawui/refs/heads/main/pawui.lua?t=" .. os.time()))()
+			if type(UILib) ~= "table" then return end
+			local n = UILib.new({
+				name = "Paw.Hub",
+				watermark = false,
+				accent = Color3.fromRGB(255, 145, 180),
+				textsize = 13,
+			})
+			n.screen.DisplayOrder = 2147483647
+			n.screen.IgnoreGuiInset = true
+			pcall(function()
+				local target = (type(gethui) == "function" and gethui()) or game:GetService("CoreGui")
+				if target then n.screen.Parent = target end
 			end)
-
-			task.delay(5, function()
-				if sg and sg.Parent then
-					sg:Destroy()
-				end
+			n.outline.Visible = false
+			n:notify({
+				title = "Paw.Hub - Key Required",
+				description = tostring(reason),
+				duration = 5,
+			})
+			task.delay(5.5, function()
+				pcall(function() n:destroy() end)
 			end)
 		end)
 	end
